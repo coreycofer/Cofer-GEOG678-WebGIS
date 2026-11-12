@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" role="img" aria-labelledby="t d"><title id="t">Geospatial terrain illustration</title><desc id="d">Stylized hills with contour lines and location marker.</desc>
+<rect width="640" height="440" fill="#e5eff1"/>
+<path d="M0 305Q100 205 220 270T440 245T640 250V440H0Z" fill="#a0c8c2"/>
+<path d="M0 360Q150 300 250 330T470 315T640 290V440H0Z" fill="#6fa3a0"/>
+<path d="M0 415Q95 352 218 400T450 360T640 362V440H0Z" fill="#316d70"/>
+<g fill="none" stroke="#ffffff" stroke-width="2.6" opacity=".7"><path d="M-20 240Q120 125 280 212T670 175"/><path d="M-20 265Q120 150 280 237T670 200"/><path d="M-20 292Q120 180 280 262T670 225"/><path d="M-20 321Q120 209 280 290T670 254"/><path d="M-20 351Q120 240 280 323T670 286"/><path d="M-20 380Q120 268 280 350T670 316"/><path d="M-20 409Q120 298 280 380T670 350"/></g>
+<g transform="translate(350 126)"><path d="M0-58c-32 0-58 26-58 58 0 42 58 100 58 100S58 42 58 0C58-32 32-58 0-58Z" fill="#173b50"/><circle r="21" fill="#f1f7f7"/></g>
+<g opacity=".5" stroke="#437579" stroke-width="1"><path d="M40 40h560M40 90h560M40 140h560M40 190h560M40 240h560M40 290h560M40 340h560M40 390h560"/><path d="M80 20v400M160 20v400M240 20v400M320 20v400M400 20v400M480 20v400M560 20v400"/></g>
+</svg>
