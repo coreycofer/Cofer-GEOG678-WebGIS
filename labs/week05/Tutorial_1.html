@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Lab 05 - Leaflet Tutorial 1</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Load Leaflet CSS -->
+    <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin="">
+
+    <!-- Load Leaflet JavaScript -->
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin="">
+    </script>
+
+    <!-- Define the map dimensions -->
+    <style>
+        #map {
+            height: 400px;
+            width: 100%;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Leaflet Quick Start Guide</h1>
+    <p>Corey Cofer | GEOG 678 - WebGIS</p>
+
+    <!-- Create the map container -->
+    <div id="map"></div>
+
+    <script>
+
+    
+// Initialize the map and set its starting location.
+var map = L.map('map').setView([51.505, -0.09], 13);
+
+// Add the OpenStreetMap basemap.
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+}).addTo(map);
+// Add a point marker.
+var marker = L.marker([51.5, -0.09]).addTo(map);
+
+// Add a red circle.
+var circle = L.circle([51.508, -0.11], {
+    color: 'red',
+    fillColor: '#f03',
+    fillOpacity: 0.5,
+    radius: 500
+}).addTo(map);
+
+// Add a blue polygon.
+var polygon = L.polygon([
+    [51.509, -0.08],
+    [51.503, -0.06],
+    [51.51, -0.047]
+]).addTo(map);
+// Attach popups to the geographic features.
+
+marker.bindPopup("<b>Hello world!</b><br>I am a popup.").openPopup();
+
+circle.bindPopup("I am a circle.");
+
+polygon.bindPopup("I am a polygon.");
+
+// Create a reusable popup object.
+var popup = L.popup();
+
+// Define what happens when the map is clicked.
+function onMapClick(e)
+{
+    popup
+        .setLatLng(e.latlng)
+        .setContent("You clicked the map at " + e.latlng.toString())
+        .openOn(map);
+}
+
+// Register the map click event.
+map.on('click', onMapClick);
+
+
+    </script>
+
+</body>
+
+</html>

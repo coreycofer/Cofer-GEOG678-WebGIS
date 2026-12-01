@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Lab 05 - Markers with Custom Icons</title>
+
+    <meta charset="utf-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <!-- Load Leaflet CSS -->
+    <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin="">
+
+    <!-- Load Leaflet JavaScript -->
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin="">
+    </script>
+
+    <style>
+        #map {
+            height: 400px;
+            width: 100%;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Leaflet - Markers with Custom Icons</h1>
+    <p>Corey Cofer | GEOG 678 - WebGIS</p>
+
+    <div id="map"></div>
+
+    <script>
+
+        // Initialize the London map.
+        var map = L.map('map').setView([51.5, -0.09], 13);
+
+        // Add OpenStreetMap tiles.
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        }).addTo(map);
+
+    
+
+// Create a reusable icon class.
+var LeafIcon = L.Icon.extend({
+    options: {
+        shadowUrl: 'leaf-shadow.png',
+        iconSize: [38, 95],
+        shadowSize: [50, 64],
+        iconAnchor: [22, 94],
+        shadowAnchor: [4, 62],
+        popupAnchor: [-3, -76]
+    }
+});
+
+// Create three icons using the shared properties.
+var greenIcon = new LeafIcon({
+    iconUrl: 'leaf-green.png'
+});
+
+var redIcon = new LeafIcon({
+    iconUrl: 'leaf-red.png'
+});
+
+var orangeIcon = new LeafIcon({
+    iconUrl: 'leaf-orange.png'
+});
+
+// Add the green marker and popup.
+L.marker([51.5, -0.09], {
+    icon: greenIcon
+}).addTo(map).bindPopup("I am a green leaf.");
+
+// Add the red marker and popup.
+L.marker([51.495, -0.083], {
+    icon: redIcon
+}).addTo(map).bindPopup("I am a red leaf.");
+
+// Add the orange marker and popup.
+L.marker([51.49, -0.1], {
+    icon: orangeIcon
+}).addTo(map).bindPopup("I am an orange leaf.");
+
+    </script>
+
+</body>
+
+</html>

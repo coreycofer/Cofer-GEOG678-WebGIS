@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Corey Cofer's First Web Map</title>
+
+    <meta charset="utf-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <!-- Load Leaflet CSS -->
+    <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin="">
+
+    <!-- Load Leaflet JavaScript -->
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin="">
+    </script>
+
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: #500000;
+            color: white;
+            padding: 15px 20px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        header p {
+            margin: 5px 0 0;
+            font-size: 14px;
+        }
+
+        #map {
+            flex: 1;
+            width: 100%;
+        }
+
+header button {
+    background-color: white;
+    color: #500000;
+    border: none;
+    padding: 8px 14px;
+    margin-top: 10px;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+header button:hover {
+    background-color: #dddddd;
+}
+
+    </style>
+
+</head>
+
+<body>
+
+ 
+<header>
+    <h1>Corey Cofer's First Web Map</h1>
+    <p>Texas A&M University | GEOG 678 - WebGIS</p>
+
+    <button onclick="showCampus()">
+        Return to TAMU Campus
+    </button>
+</header>
+
+
+    <div id="map"></div>
+
+    <script>
+
+        // TAMU landmark coordinates.
+        var kyleField = [30.6084, -96.3402];
+        var omBuilding = [30.6179, -96.3386];
+        var academicBuilding = [30.6159, -96.3413];
+
+        // Initialize the map.
+        var map = L.map('map').setView(kyleField, 15);
+
+        // Add OpenStreetMap tiles.
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        }).addTo(map);
+
+     
+// Create a geographic circle around Kyle Field.
+var stadiumCircle = L.circle(kyleField, {
+    color: '#500000',
+    fillColor: '#800000',
+    fillOpacity: 0.25,
+    radius: 250,
+    bubblingMouseEvents: false
+}).addTo(map);
+
+// Attach a popup to Kyle Field.
+stadiumCircle.bindPopup(
+    "<b>Kyle Field</b><br>" +
+    "Texas A&M University<br>" +
+    "Home of the Texas A&M Aggies"
+);
+
+// Create a reusable function for custom icons.
+function createBuildingIcon(color, label)
+{
+    var svg =
+        '<svg xmlns="http://www.w3.org/2000/svg" ' +
+        'width="48" height="60" viewBox="0 0 48 60">' +
+        '<path d="M24 58 L7 34 A21 21 0 1 1 41 34 Z" ' +
+        'fill="' + color + '" stroke="white" stroke-width="2"/>' +
+        '<text x="24" y="26" text-anchor="middle" ' +
+        'font-family="Arial" font-size="12" ' +
+        'font-weight="bold" fill="white">' +
+        label + '</text></svg>';
+
+    return L.icon({
+        iconUrl: 'data:image/svg+xml;charset=UTF-8,' +
+                 encodeURIComponent(svg),
+        iconSize: [48, 60],
+        iconAnchor: [24, 58],
+        popupAnchor: [0, -50]
+    });
+}
+
+// Create the two custom icons.
+var omIcon = createBuildingIcon('#500000', 'O&amp;M');
+
+var academicIcon = createBuildingIcon('#475569', 'AB');
+
+// Add the O&M Building marker and popup.
+L.marker(omBuilding, {
+    icon: omIcon
+}).addTo(map).bindPopup(
+    "<b>O&M Building</b><br>" +
+    "Oceanography and Meteorology Building<br>" +
+    "Texas A&M University"
+);
+
+// Add the Academic Building marker and popup.
+L.marker(academicBuilding, {
+    icon: academicIcon
+}).addTo(map).bindPopup(
+    "<b>Academic Building</b><br>" +
+    "Texas A&M University"
+);
+
+// Execute when the user's location is found.
+function onLocationFound(e)
+{
+    var radius = e.accuracy;
+
+    // Add a user location marker.
+    L.marker(e.latlng).addTo(map)
+        .bindPopup(
+            "<b>Detected Location</b><br>" +
+            "Accuracy: " + Math.round(radius) + " meters"
+        ).openPopup();
+
+    // Draw the location accuracy circle.
+    L.circle(e.latlng, {
+        color: '#3388ff',
+        fillOpacity: 0.15,
+        radius: radius,
+        bubblingMouseEvents: false
+    }).addTo(map);
+}
+
+// Execute if geolocation is unsuccessful.
+function onLocationError(e)
+{
+    map.setView(kyleField, 15);
+
+    alert("Location unavailable. Map centered on Texas A&M.");
+}
+
+// Register geolocation event handlers.
+map.on('locationfound', onLocationFound);
+map.on('locationerror', onLocationError);
+
+// Request the user's geographic location.
+map.locate({
+    setView: true,
+    maxZoom: 16
+});
+
+// Create a reusable coordinate popup.
+var coordinatePopup = L.popup();
+
+// Display coordinates when the map is clicked.
+function onMapClick(e)
+{
+    coordinatePopup
+        .setLatLng(e.latlng)
+        .setContent(
+            "<b>Geographic Coordinates</b><br>" +
+            "Latitude: " + e.latlng.lat.toFixed(6) +
+            "<br>Longitude: " + e.latlng.lng.toFixed(6)
+        )
+        .openOn(map);
+}
+
+// Register the map click event.
+map.on('click', onMapClick);
+
+
+// Zoom to all three Texas A&M landmarks.
+function showCampus()
+{
+    map.fitBounds([
+        kyleField,
+        omBuilding,
+        academicBuilding
+    ], {
+        padding: [80, 80],
+        maxZoom: 16
+    });
+}
+
+    </script>
+
+</body>
+
+</html>
