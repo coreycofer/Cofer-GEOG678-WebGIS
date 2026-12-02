@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <title>Corey Cofer's TAMU Map</title>
+
+    <meta charset="utf-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <!-- Load Leaflet CSS -->
+    <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin="">
+
+    <!-- Load Leaflet JavaScript -->
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin="">
+    </script>
+
+    <style>
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: #500000;
+            color: white;
+            padding: 15px 20px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        header p {
+            margin: 5px 0 0;
+            font-size: 14px;
+        }
+
+        #mapid {
+            flex: 1;
+            width: 100%;
+        }
+
+/* Building information panel */
+.info {
+    padding: 10px 12px;
+    font: 14px/20px Arial, Helvetica, sans-serif;
+    background: white;
+    background: rgba(255,255,255,0.95);
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    border-radius: 5px;
+    min-width: 180px;
+}
+
+.info h4 {
+    margin: 0 0 5px;
+    color: #500000;
+    font-size: 16px;
+}
+
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <h1>Corey Cofer's TAMU Map</h1>
+
+        <p>Texas A&M University | GEOG 678 - WebGIS</p>
+
+    </header>
+
+    <div id="mapid"></div>
+<!-- Load external TAMU building dataset -->
+<script src="tamubuildings.js"></script>
+    <script>
+
+        // Initialize the map at TAMU campus.
+        var map = L.map('mapid')
+            .setView([30.6188, -96.3365], 15);
+
+        // Add OpenStreetMap basemap.
+        L.tileLayer(
+            'https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }
+        ).addTo(map);
+
+        // TAMU building programming goes here.
+// Add the TAMU building GeoJSON layer.
+
+// Define TAMU building symbology.
+function style(feature) {
+
+    return {
+        weight: 2,
+        opacity: 1,
+        color: '#500000',
+        fillColor: '#500000',
+        fillOpacity: 0.7
+    };
+}
+
+// Create the building information control.
+var info = L.control({
+    position: 'topright'
+});
+
+// Create the information panel.
+info.onAdd = function(map) {
+
+    this._div = L.DomUtil.create('div', 'info');
+
+    this.update();
+
+    return this._div;
+};
+
+
+// Display building attributes.
+info.update = function(props) {
+
+    this._div.innerHTML =
+        '<h4>TAMU Building Info</h4>' +
+
+        (props ?
+
+            '<b>' + props.BldgName + '</b><br>' +
+            'Abbreviation: ' + (props.BldgAbbr || 'N/A')
+
+            : 'Hover over a building');
+};
+
+
+// Add the information control to the map.
+info.addTo(map);
+
+// Highlight a building when the mouse hovers over it.
+
+// Highlight a building when the mouse hovers over it.
+function highlightFeature(e) {
+
+    var layer = e.target;
+
+    layer.setStyle({
+        weight: 4,
+        color: '#D6A343',
+        fillOpacity: 0.95
+    });
+
+    layer.bringToFront();
+
+    info.update(layer.feature.properties);
+}
+
+// Restore the original building style.
+function resetHighlight(e) {
+
+    buildingsLayer.resetStyle(e.target);
+
+    info.update();
+}
+
+// Zoom to the selected building.
+function zoomToFeature(e) {
+
+    map.fitBounds(e.target.getBounds());
+}
+
+// Assign interactive events to each building.
+function onEachFeature(feature, layer) {
+
+    layer.on({
+        mouseover: highlightFeature,
+        mouseout: resetHighlight,
+        click: zoomToFeature
+    });
+}
+
+// Add the interactive TAMU building layer.
+var buildingsLayer = L.geoJSON(tamu, {
+
+    style: style,
+    onEachFeature: onEachFeature
+
+}).addTo(map);
+
+    </script>
+
+</body>
+
+</html>

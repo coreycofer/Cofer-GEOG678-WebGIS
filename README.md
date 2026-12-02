@@ -61,7 +61,7 @@ Cofer-GEOG678-WebGIS/
 - [Lab 03 - Web Resume](labs/week03/)
 - [Lab 04 - JavaScript and JSON](labs/week04/)
 - [Lab 05](labs/week05/)
-- [Lab 06](labs/week06/)
+- [Lab 06 - GeoJSON and Interactive Web Mapping](labs/week06/)
 - [Lab 07](labs/week07/)
 - [Lab 08](labs/week08/)
 

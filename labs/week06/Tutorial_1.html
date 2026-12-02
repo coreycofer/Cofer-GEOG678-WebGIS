@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Lab 06 - Using GeoJSON with Leaflet</title>
+
+    <meta charset="utf-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <!-- Load Leaflet CSS -->
+    <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin="">
+
+    <!-- Load Leaflet JavaScript -->
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin="">
+    </script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        #mapid {
+            height: 600px;
+            width: 100%;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Using GeoJSON with Leaflet</h1>
+    <p>Corey Cofer | GEOG 678 - WebGIS</p>
+
+    <div id="mapid"></div>
+
+    <script>
+
+        // Initialize the map.
+        var map = L.map('mapid')
+            .setView([39.74739, -106], 4);
+
+        // Add OpenStreetMap basemap tiles.
+        L.tileLayer(
+            'https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }
+        ).addTo(map);
+
+     
+// Create a GeoJSON point feature.
+var myPoint = {
+    "type": "Feature",
+    "properties": {
+        "name": "Coors Field",
+        "amenity": "Baseball Stadium",
+        "popupContent": "This is where the Rockies play!"
+    },
+    "geometry": {
+        "type": "Point",
+        "coordinates": [-104.99404, 39.75621]
+    }
+};
+
+// Add the GeoJSON feature to the map.
+
+// Automatically attach popup content from GeoJSON attributes.
+function onEachFeature(feature, layer)
+{
+    if (feature.properties &&
+        feature.properties.popupContent)
+    {
+        layer.bindPopup(
+            feature.properties.popupContent
+        );
+    }
+}
+
+// Define the appearance of the point marker.
+var geojsonMarkerOptions = {
+    radius: 8,
+    fillColor: "#ff7800",
+    color: "#000",
+    weight: 1,
+    opacity: 1,
+    fillOpacity: 0.8
+};
+
+// Add the custom GeoJSON point to the map.
+var pointLayer = L.geoJSON(myPoint, {
+
+    pointToLayer: function(feature, latlng) {
+        return L.circleMarker(
+            latlng, geojsonMarkerOptions
+        );
+    },
+
+    onEachFeature: onEachFeature
+
+}).addTo(map);
+
+
+// Create two GeoJSON line features.
+var myLines = [
+    {
+        "type": "LineString",
+        "coordinates": [
+            [-100, 40],
+            [-105, 45],
+            [-110, 55]
+        ]
+    },
+    {
+        "type": "LineString",
+        "coordinates": [
+            [-105, 40],
+            [-110, 45],
+            [-115, 55]
+        ]
+    }
+];
+
+// Add the lines to the map.
+L.geoJSON(myLines).addTo(map);
+
+// Create two GeoJSON polygon features.
+var myPolys = [
+    {
+        "type": "Feature",
+        "properties": {
+            "party": "Republican"
+        },
+        "geometry": {
+            "type": "Polygon",
+            "coordinates": [[
+                [-104.05, 48.99],
+                [-97.22, 48.98],
+                [-96.58, 45.94],
+                [-104.03, 45.94],
+                [-104.05, 48.99]
+            ]]
+        }
+    },
+    {
+        "type": "Feature",
+        "properties": {
+            "party": "Democrat"
+        },
+        "geometry": {
+            "type": "Polygon",
+            "coordinates": [[
+                [-109.05, 41.00],
+                [-102.06, 40.99],
+                [-102.03, 36.99],
+                [-109.04, 36.99],
+                [-109.05, 41.00]
+            ]]
+        }
+    }
+];
+
+// Add the polygons to the map.
+
+// Style polygons according to their attributes.
+L.geoJSON(myPolys, {
+    style: function(feature) {
+
+        switch (feature.properties.party) {
+
+            case 'Republican':
+                return {color: "#ff0000"};
+
+            case 'Democrat':
+                return {color: "#0000ff"};
+        }
+    }
+}).addTo(map);
+
+// Define the appearance of the lines.
+var myStyle = {
+    color: "#ff7800",
+    weight: 5,
+    opacity: 0.65
+};
+
+// Add the styled GeoJSON lines.
+L.geoJSON(myLines, {
+    style: myStyle
+}).addTo(map);
+// Bring the point marker above the other layers.
+
+// STEP 10: Create example GeoJSON features.
+var someFeatures = [
+    {
+        "type": "Feature",
+        "properties": {
+            "name": "Coors Field",
+            "show_on_map": true
+        },
+        "geometry": {
+            "type": "Point",
+            "coordinates": [-104.99404, 39.75621]
+        }
+    },
+    {
+        "type": "Feature",
+        "properties": {
+            "name": "Busch Field",
+           "show_on_map": false
+        },
+        "geometry": {
+            "type": "Point",
+            "coordinates": [-104.98404, 39.74621]
+        }
+    }
+];
+
+// Filter features according to their attributes.
+L.geoJSON(someFeatures, {
+
+    filter: function(feature) {
+        return feature.properties.show_on_map;
+    },
+
+    pointToLayer: function(feature, latlng) {
+        return L.circleMarker(latlng, {
+            radius: 13,
+            color: "#333",
+            weight: 2,
+            fill: false,
+            interactive: false
+        });
+    }
+
+}).addTo(map);
+
+pointLayer.bringToFront();
+    </script>
+
+</body>
+
+</html>
