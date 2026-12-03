@@ -62,7 +62,7 @@ Cofer-GEOG678-WebGIS/
 - [Lab 04 - JavaScript and JSON](labs/week04/)
 - [Lab 05](labs/week05/)
 - [Lab 06 - GeoJSON and Interactive Web Mapping](labs/week06/)
-- [Lab 07](labs/week07/)
+- [Lab 07 - ArcGIS StoryMaps and 3D Visualization](labs/week07/)
 - [Lab 08](labs/week08/)
 
 ## Homework Assignments
